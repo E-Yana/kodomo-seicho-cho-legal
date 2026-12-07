@@ -119,4 +119,4 @@ iPhone 本体のバックアップ（iCloud バックアップ、パソコンへ
 本アプリまたは本ポリシーについてのお問い合わせは、下記までお願いします。
 
 - 提供者：柳井英治
-- 連絡先：ena927974@gmail.com
+- 連絡先：sukusuku.app.studio@gmail.com
