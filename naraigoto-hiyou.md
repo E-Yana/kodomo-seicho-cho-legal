@@ -1,5 +1,6 @@
 ---
 layout: article
+motion: true
 title: 子どもの習い事、みんなはいくら？｜文科省の統計で見る年額と月額
 description: 文部科学省「子供の学習費調査」から、公立の小学生・幼稚園児の習い事にかかるお金（年額・月額のめやす）と内訳を紹介します。
 ---
@@ -32,6 +33,12 @@ description: 文部科学省「子供の学習費調査」から、公立の小�
 | スポーツ・レクリエーション活動 | 66,529円 |
 | 芸術文化活動 | 33,708円 |
 | 教養・その他 | 36,111円 |
+
+<div class="bars" role="img" aria-label="小学生の主な内訳の棒グラフ。スポーツ・レクリエーション活動66,529円、芸術文化活動33,708円、教養・その他36,111円">
+<div class="row">スポーツ・レクリエーション活動<b>66,529円</b><div class="track"><div class="fill" style="width:100.0%"></div></div></div>
+<div class="row">芸術文化活動<b>33,708円</b><div class="track"><div class="fill" style="width:50.7%"></div></div></div>
+<div class="row">教養・その他<b>36,111円</b><div class="track"><div class="fill" style="width:54.3%"></div></div></div>
+</div>
 
 3つを足すと136,348円で、残りの約7,700円は、この3つ以外の項目です。
 いちばん大きいのはスポーツで、全体の半分近く（約46%）を占めます。

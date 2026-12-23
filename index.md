@@ -1,5 +1,6 @@
 ---
 layout: article
+motion: true
 title: すくすく成長帳 - 成長曲線｜サポート
 # 法的・サポートのページなので閲覧の計測（GA4）は入れない
 no_ga: true

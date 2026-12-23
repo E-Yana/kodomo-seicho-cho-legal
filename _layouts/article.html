@@ -33,6 +33,37 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('js',new Date());gtag('config','{{ site.ga4_id }}');
 </script>
 {% endif %}
+{% if page.motion %}
+<style>
+/* うさぎは6秒ごとに2回跳ね、グラフは画面に入った時に1回だけ描く。視差効果を減らす設定の人には出さない */
+.card p:has(> a[href*="apps.apple.com"]) { display:flex; align-items:center; gap:12px; }
+.card p:has(> a[href*="apps.apple.com"])::before { content:""; flex:none; width:56px; height:56px; border-radius:50%; background:#FFEAF0 url("{{ '/assets/usagi.png' | relative_url }}") center/cover; }
+.card a[href*="apps.apple.com"] { transition:transform .15s ease-out; }
+.card a[href*="apps.apple.com"]:active { transform:scale(.96); }
+.bars { margin:16px 0; }
+.bars .row { margin:0 0 12px; font-size:14px; line-height:1.5; }
+.bars .row b { float:right; }
+.bars .track { clear:both; height:16px; margin-top:4px; border-radius:8px; background:#FFEAF0; }
+.bars .fill { height:100%; border-radius:8px; background:var(--pink2); transform-origin:0 50%; }
+@media (prefers-reduced-motion:no-preference) {
+  .topbar img { transform-origin:50% 100%; animation:hop-s 6s ease-in-out .2s infinite; }
+  .card p:has(> a[href*="apps.apple.com"])::before { transform-origin:50% 100%; animation:hop 6s ease-in-out .2s infinite; }
+  .wait polyline { stroke-dasharray:1; stroke-dashoffset:1; }
+  .wait polygon { opacity:0; }
+  .wait .fill { transform:scaleX(0); }
+  .seen polyline { animation:draw 1.6s ease-in-out .1s backwards; }
+  .seen polygon { animation:fade .8s ease-out 1.2s backwards; }
+  .seen .fill { animation:grow .9s ease-out .1s backwards; }
+  .seen .row:nth-child(2) .fill { animation-delay:.25s; }
+  .seen .row:nth-child(3) .fill { animation-delay:.4s; }
+}
+@keyframes hop { 0%,9%,18%,100% { transform:none; } 1.5%,10.5% { transform:scale(1.05,.94); } 4.5%,13.5% { transform:translateY(-10px); } 7.5%,16.5% { transform:scale(1.04,.96); } }
+@keyframes hop-s { 0%,9%,18%,100% { transform:none; } 4.5%,13.5% { transform:translateY(-5px); } }
+@keyframes draw { from { stroke-dasharray:1; stroke-dashoffset:1; } to { stroke-dasharray:1; stroke-dashoffset:0; } }
+@keyframes fade { from { opacity:0; } }
+@keyframes grow { from { transform:scaleX(0); } }
+</style>
+{% endif %}
 </head>
 <body>
 <div class="topbar"><a href="{{ '/apps.html' | relative_url }}"><img src="{{ '/assets/usagi.png' | relative_url }}" alt="">すくすく帳シリーズ</a></div>
@@ -42,5 +73,20 @@ gtag('js',new Date());gtag('config','{{ site.ga4_id }}');
 </article>
 {% if site.ga4_id and page.no_ga != true %}<p class="caution">※このページは、閲覧数を知るためにGoogleアナリティクスを使っています。アプリ本体には解析の仕組みは入っていません。</p>{% endif %}
 </main>
+{% if page.motion %}
+<script>
+/* グラフが画面に4割入ったら1回だけ描く。使えないブラウザでは最初から完成形のまま */
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    e.target.classList.remove('wait'); e.target.classList.add('seen'); io.unobserve(e.target);
+  }); }, { threshold: .4 });
+  document.querySelectorAll('.card svg, .bars').forEach(function (g) {
+    g.querySelectorAll('polyline').forEach(function (l) { l.setAttribute('pathLength', 1); });
+    g.classList.add('wait'); io.observe(g);
+  });
+}
+</script>
+{% endif %}
 </body>
 </html>

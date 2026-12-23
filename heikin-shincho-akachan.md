@@ -1,5 +1,6 @@
 ---
 layout: article
+motion: true
 title: 赤ちゃんの身長・体重の目安（0〜6歳・男女別）
 ---
 

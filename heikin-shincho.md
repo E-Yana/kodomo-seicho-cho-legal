@@ -1,5 +1,6 @@
 ---
 layout: article
+motion: true
 title: 子どもの平均身長（5〜17歳・男女別）｜同じ年の子と比べる見方
 ---
 
