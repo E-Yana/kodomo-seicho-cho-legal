@@ -13,12 +13,20 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-syst
 .hero h1 { margin:12px 0 4px; font-size:28px; letter-spacing:.04em; }
 .hero .sub { margin:0; font-size:16px; }
 .hero .note { margin:10px 0 0; font-size:13px; opacity:.95; }
+/* 冒頭のInstagram案内。リンクは白文字・下線で、アカウント名は途中で折り返さない */
+.hero .ig { margin:10px 0 0; font-size:14px; }
+.hero .ig a { color:#fff; text-decoration:underline; white-space:nowrap; }
 main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
 .card { background:#fff; border-radius:20px; padding:20px; margin:0 0 20px; box-shadow:0 4px 16px rgba(233,121,154,.15); }
 .card-head { display:flex; align-items:center; gap:14px; }
 .card-head img { width:64px; height:64px; border-radius:14px; }
 .card h2 { margin:0; font-size:20px; }
 .card p { margin:12px 0 16px; }
+/* カード内のアプリ画面の画像と、無料で使える範囲の行 */
+.card .shot { display:block; width:100%; height:auto; border:1px solid #F0D5DC; border-radius:16px; }
+.card .free { margin:10px 0 16px; font-size:13px; }
+/* 2列の時は画像の枠の高さを揃える。余る分は成長帳の画面の地色で上下に足す（縦横比は習いごと帳の画像の寸法） */
+@media (min-width:768px) { .cards .card .shot { aspect-ratio:760/869; object-fit:contain; object-position:center; background:#FAF3F6; } }
 .btn { display:inline-block; align-self:flex-start; text-align:center; background:linear-gradient(135deg,var(--pink1),var(--pink2)); color:#fff !important; text-decoration:none; font-weight:bold; padding:12px 28px; border-radius:999px; }
 h2.sec { font-size:18px; margin:32px 0 8px; }
 main ul { padding-left:20px; }
