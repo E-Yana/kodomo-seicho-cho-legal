@@ -13,7 +13,7 @@ image: /assets/og-apps.png
 <main>
 <div class="cards">
 <section class="card">
-<div class="card-head"><img src="assets/icon-seicho.png" alt=""><h2>すくすく成長帳</h2></div>
+<div class="card-head"><img src="assets/icon-seicho.png" alt=""><h2>すくすく成長帳 - 成長曲線</h2></div>
 <p>子どもの身長と体重を入れると、国の統計（乳幼児身体発育調査・学校保健統計）と並べた成長曲線を描きます。記録はiPhoneの中だけに保存されます。</p>
 <a class="btn" href="https://apps.apple.com/jp/app/apple-store/id6816525756?pt=129518209&amp;ct=insta_profile&amp;mt=8">App Storeで見る</a>
 </section>
